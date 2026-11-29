@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
     #Local Apps
     'core',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -128,3 +129,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Custom User Model
+AUTH_USER_MODEL = 'accounts.CustomUser'
