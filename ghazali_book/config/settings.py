@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     #Local Apps
     'core',
     'accounts',
+    'catalog',
+    'authors',
 ]
 
 MIDDLEWARE = [
