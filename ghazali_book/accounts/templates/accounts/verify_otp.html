@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأیید شماره موبایل | غزالی‌بوک</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: #f5f1e6;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .verify-container {
+            width: 100%;
+            max-width: 420px;
+            background-color: #fff;
+            padding: 40px 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(60, 70, 40, 0.10);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #657442;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .logo p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .form-title {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .description {
+            color: #777;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        .phone-number {
+            color: #657442;
+            font-weight: bold;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 18px;
+            outline: none;
+            transition: 0.3s;
+            text-align: center;
+            letter-spacing: 5px;
+        }
+
+        .form-control:focus {
+            border-color: #657442;
+            box-shadow: 0 0 0 3px rgba(101, 116, 66, 0.12);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background-color: #657442;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            background-color: #4f6033;
+        }
+
+        .error-message {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #657442;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #888;
+            font-size: 12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="verify-container">
+
+        <div class="logo">
+            <h1>غزالی‌بوک</h1>
+            <p>دریچه‌ای به دنیای کتاب و اندیشه</p>
+        </div>
+
+        <h2 class="form-title">تأیید شماره موبایل</h2>
+
+        <p class="description">
+            کد تأیید ۶ رقمی برای شماره
+            <span class="phone-number">{{ phone }}</span>
+            ارسال شده است.
+            لطفاً کد را وارد کنید.
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="error-message">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <label for="{{ form.code.id_for_label }}">
+                کد تأیید
+            </label>
+
+            {{ form.code }}
+
+            {% for error in form.code.errors %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="submit-button">
+                تأیید کد و ورود
+            </button>
+
+        </form>
+
+        <a href="{% url 'accounts:login' %}" class="back-link">
+            بازگشت و تغییر شماره موبایل
+        </a>
+
+        <div class="footer">
+            غزالی‌بوک | همراه کتاب و اندیشه
+        </div>
+
+    </div>
+
+</body>
+</html>

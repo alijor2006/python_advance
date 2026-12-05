@@ -132,3 +132,6 @@ MAILERS = {
 
 # Custom User Model
 AUTH_USER_MODEL = 'accounts.CustomUser'
+
+
+LOGIN_URL = "accounts:login"

@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import CustomUser
+from .models import CustomUser, PhoneOTP
 
 
 @admin.register(CustomUser)
@@ -56,3 +56,38 @@ class CustomUserAdmin(UserAdmin):
             ),
         }),
     )
+
+@admin.register(PhoneOTP)
+class PhoneOTPAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "phone",
+        "created_at",
+        "expires_at",
+        "attempts",
+        "is_used",
+    )
+
+    search_fields = ("phone",)
+
+    list_filter = ("is_used", "created_at")
+
+    readonly_fields = (
+        "phone",
+        "code_hash",
+        "created_at",
+        "expires_at",
+        "attempts",
+        "is_used",
+    )
+
+    ordering = ("-created_at",)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

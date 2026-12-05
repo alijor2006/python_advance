@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>پروفایل کاربر | غزالی بوک</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 15px;
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: #f5f1e6;
+            color: #333;
+        }
+
+        .profile-card {
+            max-width: 450px;
+            margin: auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #657442;
+            text-align: center;
+        }
+
+        .info {
+            margin: 25px 0;
+            padding: 15px;
+            background-color: #f5f1e6;
+            border-radius: 8px;
+        }
+
+        .button {
+            display: block;
+            margin-top: 15px;
+            padding: 12px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            background-color: #657442;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-card">
+        <h1>پروفایل کاربری</h1>
+
+        <p>به حساب کاربری خود در غزالی بوک خوش آمدید.</p>
+
+        <div class="info">
+            <strong>شماره موبایل:</strong>
+            {{ phone }}
+        </div>
+
+        <a href="{% url 'home' %}" class="button">
+            بازگشت به صفحه اصلی
+        </a>
+    </div>
+
+</body>
+</html>

@@ -1,13 +1,105 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>غزالی بوک | فروشگاه کتاب</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: #f5f1e6;
+            color: #333;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 100px auto;
+            padding: 40px;
+            background-color: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(60, 70, 40, 0.10);
+        }
+
+        h1 {
+            color: #657442;
+        }
+
+        p {
+            color: #777;
+            line-height: 2;
+        }
+
+        .logout-button {
+            margin-top: 25px;
+            padding: 12px 30px;
+            background-color: #657442;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+                .logout-button {
+            margin-right: 10px;
+        }
+        .logout-button:hover {
+            background-color: #4f6033;
+               .profile-link {
+            display: inline-block;
+            margin: 15px 0;
+            padding: 12px 20px;
+            background-color: #657442;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .profile-link:hover {
+            background-color: #4f5d32;
+        }
+                    background-color: #4f5d32;
+                }
+    </style>
 </head>
+
 <body>
-    <h1>به غزالی بوک خوش آمدید</h1>
-    <p>دنیای کتاب، دانش و مطالعه</p>
+
+    <div class="container">
+
+        <h1>به غزالی بوک خوش آمدید</h1>
+
+        <p>دنیای کتاب، دانش و مطالعه</p>
+
+        {% if user.is_authenticated %}
+
+            <p>شما با موفقیت وارد حساب کاربری خود شده‌اید.</p>
+
+            <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                         <a href="{% url 'accounts:profile' %}" class="profile-link">
+                         مشاهده پروفایل کاربری
+                         </a>
+
+                <button type="submit" class="logout-button">
+                    خروج از حساب کاربری
+                </button>
+            </form>
+
+        {% else %}
+
+            <p>برای استفاده از امکانات حساب کاربری وارد شوید.</p>
+
+            <a href="{% url 'accounts:login' %}">
+                ورود به حساب کاربری
+            </a>
+
+        {% endif %}
+
+    </div>
+
 </body>
 </html>
